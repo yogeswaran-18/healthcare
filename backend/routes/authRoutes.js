@@ -1,0 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const { registerUser, loginUser, logoutUser, getHistory, getProfile, updateProfile, getAllUsers, elevateAllUsers } = require('../controllers/authController');
+const { addHealthRecord, getHealthHistory, getLatestHealth } = require('../controllers/healthController');
+const { protect } = require('../middleware/authMiddleware');
+router.post('/register', registerUser);
+router.post('/login', loginUser);
+router.post('/logout', logoutUser);
+router.get('/history', protect, getHistory);
+router.get('/profile', protect, getProfile);
+router.put('/profile', protect, updateProfile);
+router.post('/health', protect, addHealthRecord);
+router.get('/health/history', protect, getHealthHistory);
+router.get('/health/latest', protect, getLatestHealth);
+router.get('/users', protect, getAllUsers);
+router.put('/users/elevate-all', protect, elevateAllUsers);
+module.exports = router;
